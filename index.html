@@ -4,541 +4,188 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Fast Cutting of Cage Based Deformation with Walk on Spheres | SIGGRAPH 2026</title>
-	<meta
-		name="description"
-		content="Project page for the SIGGRAPH 2026 paper Fast Cutting of Cage Based Deformation with Walk on Spheres."
-	/>
-	<style>
-		:root {
-			--bg: #f6f3ea;
-			--paper: #fffdf7;
-			--ink: #1f1f1d;
-			--muted: #5f5a52;
-			--line: #d8d1c3;
-			--accent: #0e6b5c;
-			--accent-strong: #0a5146;
-			--chip: #e7f3ef;
-			--shadow: 0 18px 42px rgba(36, 26, 8, 0.12);
-			--radius: 14px;
-			--mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-		}
-
-		* {
-			box-sizing: border-box;
-		}
-
-		html,
-		body {
-			margin: 0;
-			padding: 0;
-			color: var(--ink);
-			background:
-				radial-gradient(1200px 420px at 85% -5%, #e6efe8 0%, transparent 60%),
-				radial-gradient(900px 280px at 12% 10%, #f0e9d8 0%, transparent 55%),
-				var(--bg);
-			font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
-			line-height: 1.6;
-			min-height: 100%;
-			overflow-x: clip;
-		}
-
-		a {
-			color: var(--accent);
-			text-decoration: none;
-		}
-
-		a:hover {
-			color: var(--accent-strong);
-			text-decoration: underline;
-		}
-
-		.container {
-			width: min(1040px, calc(100% - 2rem));
-			margin: 0 auto;
-		}
-
-		.hero {
-			padding: 3.5rem 0 1.5rem;
-			animation: rise-in 500ms ease-out both;
-		}
-
-		.title {
-			margin: 0;
-			font-size: clamp(1.8rem, 4vw, 3rem);
-			line-height: 1.18;
-			letter-spacing: 0.01em;
-			text-wrap: balance;
-		}
-
-		.venue {
-			margin-top: 0.8rem;
-			color: var(--muted);
-			font-size: 1.05rem;
-		}
-
-		.authors {
-			margin-top: 1.2rem;
-			font-size: 1.04rem;
-		}
-
-		.authors .sep {
-			color: #9f9a90;
-			padding: 0 0.35rem;
-		}
-
-		.affiliations {
-			color: var(--muted);
-			margin-top: 0.55rem;
-			font-size: 0.96rem;
-		}
-
-		.actions {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.75rem;
-			margin-top: 1.5rem;
-		}
-
-		.btn {
-			border: 1px solid var(--line);
-			background: var(--paper);
-			color: var(--ink);
-			padding: 0.58rem 1rem;
-			border-radius: 999px;
-			font-size: 0.93rem;
-			font-weight: 600;
-			transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-		}
-
-		.btn:hover {
-			transform: translateY(-1px);
-			box-shadow: 0 7px 16px rgba(33, 24, 7, 0.12);
-			border-color: #bfb7a7;
-			text-decoration: none;
-		}
-
-		.btn.primary {
-			background: var(--accent);
-			border-color: var(--accent);
-			color: #fff;
-		}
-
-		.btn.primary:hover {
-			background: var(--accent-strong);
-			border-color: var(--accent-strong);
-		}
-
-		.teaser {
-			width: 100%;
-			margin: 2rem 0 0;
-			animation: rise-in 620ms ease-out 70ms both;
-		}
-
-		.teaser img,
-		.teaser video {
-			width: 100%;
-			height: auto;
-			display: block;
-			max-height: 820px;
-			object-fit: cover;
-		}
-
-		.panel video {
-			width: 100%;
-			height: auto;
-			display: block;
-			border-radius: 10px;
-			margin-top: 0.55rem;
-		}
-
-		.teaser figcaption {
-			padding: 0.65rem 0;
-			color: var(--muted);
-			font-size: 0.95rem;
-		}
-
-		main {
-			padding: 1.7rem 0 3rem;
-		}
-
-		.grid {
-			display: grid;
-			grid-template-columns: 1.6fr 0.7fr;
-			gap: 1rem;
-			align-items: start;
-		}
-
-		.grid > * {
-			min-width: 0;
-		}
-
-		#abstract,
-		#video,
-		#citation {
-			grid-column: 1;
-		}
-
-		aside[aria-label="Paper metadata and links"] {
-			grid-column: 2;
-			grid-row: 1 / span 3;
-		}
-
-		.panel {
-			border: 1px solid var(--line);
-			background: var(--paper);
-			border-radius: var(--radius);
-			padding: 1.1rem 1.2rem;
-			box-shadow: 0 9px 24px rgba(40, 28, 10, 0.08);
-			animation: rise-in 520ms ease-out both;
-			min-width: 0;
-		}
-
-		h2 {
-			margin: 0 0 0.55rem;
-			font-size: 1.26rem;
-			line-height: 1.3;
-			letter-spacing: 0.01em;
-		}
-
-		p {
-			margin: 0.6rem 0 0;
-		}
-
-		.meta-list {
-			display: grid;
-			gap: 0.65rem;
-			margin-top: 0.65rem;
-		}
-
-		.meta-item {
-			border: 1px solid var(--line);
-			border-radius: 10px;
-			background: #fff;
-			padding: 0.65rem 0.75rem;
-		}
-
-		.meta-item strong {
-			display: block;
-			font-size: 0.9rem;
-			color: var(--muted);
-			margin-bottom: 0.2rem;
-		}
-
-		.badge {
-			display: inline-block;
-			padding: 0.16rem 0.48rem;
-			margin-left: 0.38rem;
-			border-radius: 999px;
-			border: 1px solid #b8dcd3;
-			background: var(--chip);
-			color: #0a4b3f;
-			font-size: 0.73rem;
-			font-weight: 700;
-			vertical-align: middle;
-			letter-spacing: 0.02em;
-		}
-
-		pre {
-			margin: 0.8rem 0 0;
-			background: #1d1d1b;
-			color: #f3ede1;
-			border-radius: 10px;
-			border: 1px solid #3a372f;
-			padding: 0.95rem;
-			overflow-x: auto;
-			font: 0.84rem/1.45 var(--mono);
-		}
-
-		.citation-tools {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			margin-top: 0.8rem;
-			gap: 0.8rem;
-		}
-
-		.citation-tools h2 {
-			margin: 0;
-		}
-
-		.copy-btn {
-			border: 1px solid var(--line);
-			background: #fff;
-			color: var(--ink);
-			padding: 0.42rem 0.78rem;
-			border-radius: 999px;
-			font-size: 0.84rem;
-			font-weight: 600;
-			cursor: pointer;
-			transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
-		}
-
-		.copy-btn:hover {
-			background: #f8f4ea;
-			border-color: #c3bcae;
-			transform: translateY(-1px);
-		}
-
-		.copy-btn.copied {
-			background: var(--chip);
-			border-color: #b8dcd3;
-			color: #0a4b3f;
-		}
-
-		footer {
-			margin: 2rem 0 2.6rem;
-			color: var(--muted);
-			font-size: 0.9rem;
-			text-align: center;
-			animation: rise-in 760ms ease-out both;
-		}
-
-		@keyframes rise-in {
-			from {
-				opacity: 0;
-				transform: translateY(10px);
-			}
-
-			to {
-				opacity: 1;
-				transform: translateY(0);
-			}
-		}
-
-		@media (max-width: 900px) {
-			.grid {
-				grid-template-columns: 1fr;
-			}
-
-			aside[aria-label="Paper metadata and links"] {
-				display: none;
-			}
-
-			.hero {
-				padding-top: 2.5rem;
-			}
-
-			.title {
-				font-size: clamp(1.55rem, 7vw, 2.4rem);
-			}
-		}
-
-		@media (max-width: 700px) {
-			.container {
-				width: min(1040px, calc(100% - 1.25rem));
-			}
-
-			.hero {
-				padding: 2rem 0 1rem;
-			}
-
-			.title {
-				font-size: clamp(1.35rem, 7.8vw, 2rem);
-				line-height: 1.2;
-			}
-
-			.venue,
-			.authors,
-			.affiliations {
-				font-size: 0.92rem;
-			}
-
-			.authors,
-			.affiliations {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: baseline;
-				gap: 0.2rem 0.35rem;
-			}
-
-			.authors .sep,
-			.affiliations .sep {
-				padding: 0;
-			}
-
-			.actions {
-				gap: 0.5rem;
-				margin-top: 1.1rem;
-			}
-
-			.btn {
-				padding: 0.5rem 0.86rem;
-				font-size: 0.84rem;
-			}
-
-			main {
-				padding: 1.15rem 0 2rem;
-			}
-
-			.panel {
-				padding: 0.92rem 0.95rem;
-				border-radius: 12px;
-			}
-
-			h2 {
-				font-size: 1.12rem;
-			}
-
-			pre {
-				padding: 0.75rem;
-				font-size: 0.77rem;
-			}
-
-			.citation-tools {
-				margin-top: 0.55rem;
-				flex-wrap: wrap;
-			}
-
-			.copy-btn {
-				padding: 0.36rem 0.7rem;
-				font-size: 0.8rem;
-				white-space: nowrap;
-				margin-left: auto;
-			}
-
-		}
-	</style>
+	<meta name="description" content="Project page for the SIGGRAPH 2026 paper Fast Cutting of Cage Based Deformation with Walk on Spheres." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="css/site.css" />
+	<script type="importmap">
+	{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+	               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+	</script>
 </head>
 <body>
 	<header class="hero">
-		<div class="container">
-			<h1 class="title">Fast Cutting of Cage Based Deformation with Walk on Spheres</h1>
-
+		<div class="wrap">
 			<div class="venue">SIGGRAPH 2026</div>
-
+			<h1>Fast Cutting of Cage Based Deformation with Walk on Spheres</h1>
 			<div class="authors">
 				<span>Hossam Saeed<sup>1</sup></span>
-				<span class="sep">•</span>
 				<span>Michael Lambiri<sup>1</sup></span>
-				<span class="sep">•</span>
-				<a href="https://web.uvic.ca/~teseo/" target="_blank" rel="noopener" aria-label="Teseo Schneider profile">Teseo Schneider<sup>2</sup></a>
-				<span class="sep">•</span>
-				<a href="https://cim.mcgill.ca/~derek/" target="_blank" rel="noopener" aria-label="Derek Nowrouzezahrai profile">Derek Nowrouzezahrai<sup>1</sup></a>
-				<span class="sep">•</span>
-				<a href="https://www.cs.mcgill.ca/~kry/" target="_blank" rel="noopener" aria-label="Paul G. Kry profile">Paul G. Kry<sup>1</sup></a>
+				<a href="https://web.uvic.ca/~teseo/" target="_blank" rel="noopener">Teseo Schneider<sup>2</sup></a>
+				<a href="https://cim.mcgill.ca/~derek/" target="_blank" rel="noopener">Derek Nowrouzezahrai<sup>1</sup></a>
+				<a href="https://www.cs.mcgill.ca/~kry/" target="_blank" rel="noopener">Paul G. Kry<sup>1</sup></a>
 			</div>
-
-			<div class="affiliations">
-				<span><sup>1</sup>McGill University, Canada</span>
-				<span class="sep">•</span>
-				<span><sup>2</sup>University of Victoria, Canada</span>
-			</div>
-
-			<div class="actions">
-				<a class="btn primary" href="assets/paper.pdf" target="_blank" rel="noopener">Read Paper (PDF)</a>
-				<a class="btn" href="#abstract">Abstract</a>
-				<a class="btn" href="#citation">BibTeX</a>
-				<a class="btn" href="https://doi.org/10.1145/3799902.3811051" target="_blank" rel="noopener">DOI</a>
-				<a class="btn" href="https://github.com/hoskillua/wos_cutting_siggraph26" target="_blank" rel="noopener">Code</a>
-			</div>
-
+			<div class="affil"><span><sup>1</sup>McGill University, Canada</span><span><sup>2</sup>University of Victoria, Canada</span></div>
+			<nav class="links">
+				<a class="primary" href="assets/paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+				<a href="https://doi.org/10.1145/3799902.3811051" target="_blank" rel="noopener">DOI</a>
+				<a href="https://github.com/hoskillua/wos_cutting_siggraph26" target="_blank" rel="noopener">Code</a>
+				<a href="#video">Video</a>
+				<a href="#citation">BibTeX</a>
+			</nav>
 			<figure class="teaser">
-				<img
-					src="assets/teaser.png"
-					alt="Teaser image visualizing the core result of the paper."
-					loading="eager"
-				/>
-				<figcaption>
-					Cutting this physically simulated starfish is fast because we use walk on spheres to compute the harmonic weights of the embedded mesh with respect to the cage. Weight updates during progressive cutting are an order of magnitude faster than recomputation as most walks can be reused.
-				</figcaption>
+				<img src="assets/teaser-light.png" alt="A physically simulated starfish inside its cage is cut progressively until one arm separates." loading="eager" />
+				<figcaption>Cutting this physically simulated starfish is fast because we use walk on spheres to compute the harmonic weights of the embedded mesh with respect to the cage. Weight updates during progressive cutting are an order of magnitude faster than recomputation as most walks can be reused.</figcaption>
 			</figure>
 		</div>
 	</header>
 
 	<main>
-		<div class="container grid">
-			<section id="abstract" class="panel" aria-labelledby="abstract-title">
-				<h2 id="abstract-title">Abstract</h2>
-				<p>
-					While cages provide a powerful reduction model to simulate elastic deformations, interactive real-time
-					cutting of cages has been a longstanding challenge. Traditional solvers require costly volumetric
-					re-meshing and global matrix updates after each modification. For mesh-free harmonic weight computation
-					using Walk on Spheres (WoS), we make a key observation: only a small fraction of walks (5-10%) is
-					invalidated by a local cut in most practical cases. We propose a reuse pipeline that efficiently updates
-					only the weights affected by topological modifications. Our approach leverages WoS as an output-sensitive,
-					mesh-free Monte Carlo method for solving Laplacian equations, enabling localized harmonic-weight updates.
-					By identifying and reusing unaffected walks, we minimize re-walking work and preserve statistical
-					accuracy. Our method achieves 10x-40x speedups while remaining statistically identical to full WoS
-					recomputation. This enables real-time interactive cutting on complex 2D and 3D cages, and readily
-					generalizes to other local cage editing operations.
-				</p>
-			</section>
+		<section id="abstract" class="prose reveal">
+			<h2>Abstract</h2>
+			<p>While cages provide a powerful reduction model to simulate elastic deformations, interactive real-time cutting of cages has been a longstanding challenge. Traditional solvers require costly volumetric re-meshing and global matrix updates after each modification. For a mesh-free harmonic weight computation using walk on spheres (WoS), we make a key observation: only a small fraction of walks (5&ndash;10%) is invalidated by the local cut in most practical cases. We propose a novel reuse pipeline to efficiently update only weights subject to a topological modification. Our approach leverages walk on spheres as an output sensitive and mesh-free Monte Carlo method for solving Laplacian equations, to enable localized updates of harmonic weights. By identifying and reusing unaffected walks, we minimize our re-walking updates. Our method achieves speedups of 10&times;&ndash;40&times; while being statistically identical to a complete WoS weight recomputation. This enables a real time simulation of interactive cutting on complex 2D and 3D cages, and is easily generalizable to other local cage editing operations.</p>
+		</section>
 
-			<section id="video" class="panel" aria-labelledby="video-title">
-				<h2 id="video-title">Video</h2>
-				<video controls preload="metadata" playsinline aria-label="Project demonstration video for Fast Cutting of Cage Based Deformation with Walk on Spheres">
+		<section id="video" class="wrap reveal">
+			<div class="prose" style="width:100%;max-width:var(--prose)"><h2>Video</h2></div>
+			<div class="video">
+				<video controls preload="metadata" playsinline aria-label="Project video">
 					<source src="assets/woscut-vid.mp4" type="video/mp4" />
 					Your browser does not support the video tag.
 				</video>
-			</section>
+			</div>
+		</section>
 
-			<aside class="panel" aria-label="Paper metadata and links">
-				<h2>Details</h2>
-				<div class="meta-list">
-					<div class="meta-item">
-						<strong>Conference</strong>
-						SIGGRAPH 2026
-					</div>
-					<div class="meta-item">
-						<strong>PDF</strong>
-						<a href="assets/paper.pdf" target="_blank" rel="noopener">paper.pdf</a>
-					</div>
-					<div class="meta-item">
-						<strong>DOI</strong>
-						<a href="https://doi.org/10.1145/3799902.3811051" target="_blank" rel="noopener">10.1145/3799902.3811051</a>
-					</div>
-					<div class="meta-item">
-						<strong>Code</strong>
-						<a href="https://github.com/hoskillua/wos_cutting_siggraph26" target="_blank" rel="noopener">hoskillua/wos_cutting_siggraph26</a>
-					</div>
-				</div>
-			</aside>
+		<!-- ============ 1. Walk on spheres ============ -->
+		<section id="wos">
+			<div class="prose reveal">
+				<div class="kicker">The idea, step by step</div>
+				<h2><span class="num">1</span>Harmonic coordinates with walk on spheres</h2>
+				<p>A cage deforms the embedded mesh through <b>harmonic coordinates</b>: one weight per cage vertex at every interior point, the solution of a Laplace equation inside the cage. Walk on spheres estimates them without meshing the interior. From a point, the walk jumps to a random point on the largest empty sphere and repeats until it is close enough to the cage. There it stops at a <b>landing point</b>, whose position on the edge sets the contribution of the edge's two vertices. Averaged over many walks, these contributions give the weights.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m1-wos"></div>
+				<figcaption>Drag the point; tap a cage vertex to choose its weight. Each landing point is tinted by that vertex's contribution, and the weight is their average. The shading shows the same weight at every interior point.</figcaption>
+			</figure>
+		</section>
 
-			<section id="citation" class="panel" aria-labelledby="citation-title">
-				<div class="citation-tools">
-					<h2 id="citation-title">Citation</h2>
-					<button id="copy-bibtex" class="copy-btn" type="button" aria-label="Copy BibTeX to clipboard">Copy BibTeX</button>
-				</div>
-				<pre><code id="bibtex-code">@inproceedings{saeed2026woscut,
-	title     = {Fast Cutting of Cage Based Deformation with Walk on Spheres},
-	author    = {Saeed, Hossam and Lambiri, Michael and Schneider, Teseo and Nowrouzezahrai, Derek and Kry, Paul G.},
-	booktitle = {ACM SIGGRAPH 2026 Conference Papers},
-	year      = {2026},
-	doi       = {10.1145/3799902.3811051},
-	url       = {https://doi.org/10.1145/3799902.3811051}
+		<!-- ============ 2. Deformation ============ -->
+		<section id="deform">
+			<div class="prose reveal">
+				<h2><span class="num">2</span>Cage-based deformation</h2>
+				<p>Each point of the embedded mesh is a combination of the cage vertices, weighted by its harmonic coordinates. Moving a few cage vertices smoothly deforms a detailed mesh.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m2-deform"></div>
+				<figcaption>Drag the cage vertices. Shapes are 2D versions of the paper's Starfish, Key and Octopus; the weights refine to 1,024 walks per point in about a second.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ 3. Reuse ============ -->
+		<section id="reuse">
+			<div class="prose reveal">
+				<h2><span class="num">3</span>A cut invalidates only a few walks</h2>
+				<p>A cut changes the cage, so the weights must be updated. Traditional solvers re-mesh and re-solve after every step. With walk on spheres, only a small fraction of walks (5&ndash;10%) is invalidated by a local cut: a walk stays valid if <b>none of its spheres</b> intersects the new cut geometry, since it would take the exact same path in the modified cage. We <span class="c-blue">reuse</span> those walks, <span class="c-red">re-walk</span> the ones that intersect the cut, and give walks that only land on a modified face an <span class="c-amber">on-face update</span>.</p>
+				<p>Cutting is progressive: each cut step only checks the <b>new</b> cut geometry.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m3-reuse"></div>
+				<figcaption>Drag across an arm to aim the knife, then step it forward. The new cut geometry of each step is red; the faces it grows from are green. Each point's pie shows what this cut step does with its walks: reused, re-walked or on-face update.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ 4. Bounding volumes ============ -->
+		<section id="bv">
+			<div class="prose reveal">
+				<h2><span class="num">4</span>One bounding volume per walk</h2>
+				<p>Storing and testing every sphere of every walk is too expensive. Instead, each walk stores one bounding volume around all its spheres, a conservative intersection check against the cut. AABBs are cheap but loose, and their false positive rate depends on the cut's orientation. <b>k-DOPs</b> stay tight in every direction, so we use them by default.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m4-bv"></div>
+				<figcaption>Drag to rotate the cut. Same walk, same cut: a bounding volume turns red when the cut intersects it, a false positive if no sphere does. Numbers are false positive rates over 3,000 walks, with their trend over all cut angles.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ 5. Unbiased re-walk ============ -->
+		<section id="rewalk">
+			<div class="prose reveal">
+				<h2><span class="num">5</span>Continue from the last valid step</h2>
+				<p>Restarting an invalidated walk from its origin shifts the samples away from the cut and biases the weights: the reused walks are exactly the ones that avoided it. Instead, we subtract the walk's old contribution, replay it with its <b>stored random seed</b> up to the first sphere that intersects the cut, and resume walking from there. This keeps the estimate unbiased. One seed per point is enough to reproduce every walk exactly.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m5-rewalk"></div>
+				<figcaption>Same seed, same path, up to the first sphere that intersects the cut. The dots are the landing points of every re-walked walk from this point: resumed, they stay near the cut; restarted, they drift away. Numbers are the weight of the cut tip over 16k walks. Drag the point.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ 6. On-face update ============ -->
+		<section id="onface">
+			<div class="prose reveal">
+				<h2><span class="num">6</span>Cheap updates without re-walking</h2>
+				<p>Some walks do not intersect the cut but land on a face it modified, for example an edge split by the advancing cut tip. Their landing points are still valid; only the boundary coordinates there are outdated, because the face now has a new vertex. No re-walking is required: we re-evaluate the landing point on the modified face, a cheap <span class="c-amber">on-face update</span>.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m6-onface"></div>
+				<figcaption>Drag the cut along the edge. Landing points on the split edge turn green by the weight the new vertex takes from them; the walks themselves do not change.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ 7. 3D and n-gons ============ -->
+		<section id="ngon">
+			<div class="prose reveal">
+				<h2><span class="num">7</span>3D cutting creates N-gons</h2>
+				<p>Cutting a 3D cage turns planar faces into arbitrary N-gons. Re-triangulating them at every step would be arbitrary and would invalidate cached landings, so we keep the N-gon. A 3D walk that lands on it <b>continues inside the face as a 2D walk</b> until it lands on an edge. Triangles and quads keep their closed-form weights. Walks landing on a face the cut modified only need an on-face update.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m7-ngon"></div>
+				<figcaption>Drag to orbit. A 3D walk lands on the cut 7-gon and continues in its plane as a 2D walk. Switch to quad for closed-form weights.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ 8. Finale ============ -->
+		<section id="finale">
+			<div class="prose reveal">
+				<h2><span class="num">8</span>Reuse saves time</h2>
+				<p>Put together, each cut step re-walks only the few walks near the cut and reuses the rest. Across the paper's examples, weight updates are <b>10&times;&ndash;40&times; faster</b> than recomputing every walk, while being statistically identical to a complete walk on spheres recomputation.</p>
+			</div>
+			<figure class="fig">
+				<div class="fig-stage" data-module="m8-finale"></div>
+				<figcaption>Swipe across an arm to cut it. Each cut step shows the share of walks reused, re-walked, or given an on-face update.</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ details + citation ============ -->
+		<section id="details" class="prose reveal">
+			<h2>Details</h2>
+			<div class="facts">
+				<div><strong>Conference</strong>SIGGRAPH 2026</div>
+				<div><strong>PDF</strong><a href="assets/paper.pdf" target="_blank" rel="noopener">paper.pdf</a></div>
+				<div><strong>DOI</strong><a href="https://doi.org/10.1145/3799902.3811051" target="_blank" rel="noopener">10.1145/3799902.3811051</a></div>
+				<div><strong>Code</strong><a href="https://github.com/hoskillua/wos_cutting_siggraph26" target="_blank" rel="noopener">hoskillua/wos_cutting_siggraph26</a></div>
+			</div>
+		</section>
+
+		<section id="citation" class="prose reveal">
+			<div class="bib-head"><h2>Citation</h2><button id="copy-bibtex" class="chip" type="button">Copy BibTeX</button></div>
+			<pre><code id="bibtex-code">@inproceedings{saeed2026woscut,
+  title     = {Fast Cutting of Cage Based Deformation with Walk on Spheres},
+  author    = {Saeed, Hossam and Lambiri, Michael and Schneider, Teseo and Nowrouzezahrai, Derek and Kry, Paul G.},
+  booktitle = {ACM SIGGRAPH 2026 Conference Papers},
+  year      = {2026},
+  doi       = {10.1145/3799902.3811051},
+  url       = {https://doi.org/10.1145/3799902.3811051}
 }</code></pre>
-			</section>
-		</div>
+		</section>
 	</main>
 
-	<footer>
-		This website is hosted on GitHub Pages.
-	</footer>
+	<footer>This website is hosted on GitHub Pages.</footer>
 
 	<script>
-		const copyBibtexBtn = document.getElementById("copy-bibtex");
-		const bibtexCode = document.getElementById("bibtex-code");
-
-		if (copyBibtexBtn && bibtexCode) {
-			const defaultLabel = "Copy BibTeX";
-
-			copyBibtexBtn.addEventListener("click", async () => {
-				const citationText = bibtexCode.textContent || "";
-
-				try {
-					await navigator.clipboard.writeText(citationText);
-					copyBibtexBtn.textContent = "Copied";
-					copyBibtexBtn.classList.add("copied");
-				} catch {
-					copyBibtexBtn.textContent = "Press Ctrl+C";
-				}
-
-				setTimeout(() => {
-					copyBibtexBtn.textContent = defaultLabel;
-					copyBibtexBtn.classList.remove("copied");
-				}, 1400);
-			});
-		}
+		// fade sections in as they scroll into view
+		const ro = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), ro.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
+		document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
 	</script>
+	<script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+/* Shared style sheet. Tokens first; modules use only these classes and variables. */
+:root {
+	--bg: #ffffff;
+	--ink: #111111;
+	--muted: #6b6b6b;
+	--faint: #f4f4f6;
+	--line: #e6e6e6;
+	/* paper + slide palette */
+	--blue: #2FA0A0;     /* reused walks (slide teal #4EBFBF, darkened for text) */
+	--red: #BF4E4E;      /* intersecting / re-walked */
+	--amber: #3F9E54;    /* on-face update (green, Fig. 8 modified faces) */
+	--purple: #FF0000;   /* cuts */
+	--star: #F8DAD7;     /* light salmon shapes */
+	--cage: #6D6D6D;
+	--link: #1F6FB2;
+	--font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--mono: ui-monospace, "SFMono-Regular", Consolas, Menlo, monospace;
+	--prose: 720px;
+	--wide: 1040px;
+	--radius: 16px;
+	--ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+	margin: 0; background: var(--bg); color: var(--ink);
+	font: 400 18px/1.62 var(--font);
+	-webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, video { max-width: 100%; display: block; }
+b, strong { font-weight: 700; }
+
+.wrap { width: min(var(--wide), calc(100% - 32px)); margin: 0 auto; }
+.prose { width: min(var(--prose), calc(100% - 32px)); margin: 0 auto; }
+
+/* ---------- hero ---------- */
+.hero { padding: 72px 0 24px; text-align: center; }
+.venue { display: inline-block; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(30px, 5.2vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em; margin: 14px auto 22px; max-width: 900px; text-wrap: balance; }
+.authors { font-size: 18px; font-weight: 600; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+.authors a, .authors span { color: var(--ink); }
+.authors sup { color: var(--muted); font-weight: 500; }
+.affil { color: var(--muted); font-size: 15px; margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.links a { font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); transition: transform .2s var(--ease), background .2s; }
+.links a:hover { text-decoration: none; transform: translateY(-2px); }
+.links a.primary { background: var(--ink); color: #fff; }
+
+.teaser { margin: 40px auto 0; }
+.teaser img { width: 100%; border-radius: var(--radius); }
+.teaser figcaption, .fig figcaption { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 12px; }
+
+/* ---------- sections ---------- */
+section { padding: 56px 0 8px; }
+h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 14px; }
+h2 .num { color: var(--muted); font-weight: 700; margin-right: 10px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 20px; }
+.kicker { font-weight: 700; color: var(--blue); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.c-blue { color: var(--blue); font-weight: 700; }
+.c-red { color: var(--red); font-weight: 700; }
+.c-amber { color: var(--amber); font-weight: 700; }
+.c-purple { color: var(--purple); font-weight: 700; }
+
+/* ---------- interactive figures ---------- */
+.fig { margin: 22px auto 0; width: min(var(--wide), calc(100% - 32px)); }
+.fig-stage { position: relative; min-height: 240px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.fig-stage:not(.ready):not(.failed)::after { content: ""; position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--blue); animation: spin 0.9s linear infinite; }
+.fig-stage.failed { display: grid; place-items: center; color: var(--muted); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fig figcaption { width: min(var(--prose), 100%); margin-left: auto; margin-right: auto; text-align: center; }
+
+/* a module may lay out several panels side by side */
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.panel-title { font-weight: 700; font-size: 14px; text-align: center; margin: 2px 0 6px; }
+
+.stage { position: relative; width: 100%; max-height: 72vh; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.stage canvas.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage canvas.layer:last-child { cursor: crosshair; }
+.hint { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(17,17,17,.82); color: #fff; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; pointer-events: none; white-space: nowrap; transition: opacity .5s; }
+.hint.gone { opacity: 0; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-top: 12px; }
+.chip { font: 700 14px/1 var(--font); padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: transform .15s var(--ease), border-color .15s, background .15s; }
+.chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+.chip:active { transform: translateY(0); }
+.chip-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.seg { display: inline-flex; background: var(--faint); border-radius: 999px; padding: 3px; }
+.seg button { font: 700 13px/1 var(--font); border: 0; background: transparent; color: var(--muted); padding: 8px 13px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.slider { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.slider input { width: 140px; accent-color: var(--ink); }
+.stat { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; }
+.stat b { font-size: 26px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 14px; font-weight: 600; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- video, details, bibtex ---------- */
+.video video { width: 100%; border-radius: var(--radius); background: #000; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 8px; }
+.facts div { background: var(--faint); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.facts strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.bib-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+pre { background: var(--faint); border-radius: 12px; padding: 16px; overflow-x: auto; font: 13px/1.5 var(--mono); margin: 8px 0 0; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 56px 0 48px; }
+
+/* ---------- motion ---------- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.reveal { opacity: 1; transform: none; transition: none; }
+	* { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 640px) {
+	body { font-size: 16.5px; }
+	.hero { padding-top: 44px; }
+	.fig { width: calc(100% - 16px); }
+	.fig-stage { padding: 8px; border-radius: 12px; }
+	.lead { font-size: 18px; }
+	.slider input { width: 110px; }
+	.stat b { font-size: 22px; }
+	/* on phones the hint chip is smaller and gets out of the way on its own (touch users rarely hover first) */
+	.hint { font-size: 11.5px; padding: 4px 10px; animation: hint-out .6s ease 6s forwards; }
+}
+@keyframes hint-out { to { opacity: 0; visibility: hidden; } }
